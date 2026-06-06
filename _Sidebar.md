@@ -1,0 +1,21 @@
+# Wiki Contents
+
+## Blocks
+
+- [[Vendor Machine]]
+- [[Vendor Safe]]
+- [[Vendor Hopper]]
+
+## Guides
+
+- [[Creating a Basic Shop]]
+- [[Automatic Restock and Payment Collection]]
+- [[Redstone Transaction Pulse]]
+- [[Administrator Recovery Rules]]
+
+## Reference
+
+- [[Ownership and Access Rules]]
+- [[Protected Logistics Rules]]
+- [[Vanilla Hopper Compatibility]]
+- [[Version History and Migration Notes]]
