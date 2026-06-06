@@ -17,6 +17,19 @@ Vendor Safes are designed for:
 
 A Vendor Safe is not a public container. It is a protected storage block that belongs to the player who placed it.
 
+## Crafting Recipe
+
+    [I][I][I]
+    [I][L][I]
+    [I][I][I]
+
+Where:
+
+- `I` = Iron Ingot
+- `L` = Lever
+
+The Vendor Safe is crafted as an iron storage block with a mechanical locking handle. It is the basic protected storage component used by other Vendor blocks.
+
 ## Ownership
 
 A Vendor Safe remembers its owner when placed.
