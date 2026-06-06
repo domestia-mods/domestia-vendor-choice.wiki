@@ -197,4 +197,3 @@ For the exact recipe, see:
 - [[Vanilla Hopper Compatibility]]
 - [[Automatic Restock and Payment Collection]]
 - [[Ownership and Access Rules]]
-- [[Crafting Recipes]]
