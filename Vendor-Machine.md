@@ -17,6 +17,22 @@ Vendor Machines are designed for:
 
 A Vendor Machine is not a generic container. It is a controlled trading block with separate stock, price, payment, and vault logic.
 
+## Crafting Recipe
+
+    [I][H][I]
+    [I][L][I]
+    [S][R][S]
+
+Where:
+
+- `I` = Iron Ingot
+- `H` = Vendor Hopper
+- `L` = Lever
+- `S` = Vendor Safe
+- `R` = Redstone Block
+
+The Vendor Machine recipe is intentionally expensive. It represents a complete private trading device built from protected storage, protected logistics, redstone control, and metal casing.
+
 ## Ownership
 
 A Vendor Machine remembers its owner when placed.
