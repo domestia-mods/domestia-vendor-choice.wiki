@@ -205,4 +205,3 @@ When an administrator breaks a Vendor Machine, private contents are not dropped 
 - [[Redstone Transaction Pulse]]
 - [[Ownership and Access Rules]]
 - [[Protected Logistics Rules]]
-- [[Crafting Recipes]]
