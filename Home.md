@@ -1,4 +1,6 @@
-![ешеду](/domestia-mods/domestia-vendor-choice/raw/main/docs/assets/github-header.png)
+> **Documentation note:** This wiki is drafted with the help of an LLM to save development time. Some wording may be inaccurate, and factual mistakes are possible. Corrections are made manually as issues are found. If you notice an error, please report it.
+
+![Domestia Vendor Choice](/domestia-mods/domestia-vendor-choice/raw/main/docs/assets/github-header.png)
 
 # Domestia Vendor Choice Wiki
 
