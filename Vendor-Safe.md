@@ -151,4 +151,3 @@ When an administrator breaks a Vendor Safe, private contents are not dropped to 
 - [[Protected Logistics Rules]]
 - [[Ownership and Access Rules]]
 - [[Automatic Restock and Payment Collection]]
-- [[Crafting Recipes]]
