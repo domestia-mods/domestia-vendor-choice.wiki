@@ -17,6 +17,19 @@ Vendor Hoppers are designed for:
 
 A Vendor Hopper is similar in purpose to a vanilla hopper, but it is built for owner-aware trading systems.
 
+## Crafting Recipe
+
+    [I][ ][I]
+    [I][S][I]
+    [ ][I][ ]
+
+Where:
+
+- `I` = Iron Ingot
+- `S` = Vendor Safe
+
+The Vendor Hopper follows the vanilla hopper pattern, but uses a Vendor Safe instead of a regular chest. This makes it a protected logistics block rather than a public vanilla hopper.
+
 ## Ownership
 
 A Vendor Hopper remembers its owner when placed.
