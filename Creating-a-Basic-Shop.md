@@ -269,4 +269,3 @@ After creating a basic shop, you may want to build a more advanced setup:
 - [[Automatic Restock and Payment Collection]]
 - [[Redstone Transaction Pulse]]
 - [[Protected Logistics Rules]]
-- [[Crafting Recipes]]
