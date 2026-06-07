@@ -18,7 +18,7 @@ The basic rule is:
 
 > The player who places a Vendor block becomes its owner.
 
-Ownership controls who can access, manage, break, and automate protected Vendor blocks.
+Ownership controls who can access, manage, break, and use protected Vendor blocks as trusted parts of a logistics system.
 
 ## Owner Assignment
 
@@ -134,10 +134,13 @@ Administrators can remove another player's Vendor Safe for recovery or moderatio
 The owner can:
 
 - open the Vendor Hopper;
-- access its 5-slot logistics inventory;
+- access its Template and Buffer slots;
+- configure Template slots manually;
+- use Buffer slots as the working logistics inventory;
 - use it for owner-aware item movement;
 - connect it to trusted Vendor blocks with matching ownership;
 - connect it to ordinary containers when intentionally desired;
+- use it as an input gateway for vanilla automation;
 - break it and recover stored contents.
 
 ### Other Players
@@ -146,12 +149,34 @@ Other players cannot:
 
 - open the Vendor Hopper;
 - access its contents;
+- change Template slots;
 - break the Vendor Hopper;
 - use their own Vendor Hopper to access another player's Vendor blocks.
+
+Other players may still drop items into an exposed Vendor Hopper input area, or feed it through ordinary vanilla automation, if the owner has built the layout in a way that allows public input.
+
+That is treated as input into the owner's logistics system, not as access to the Vendor Hopper contents.
 
 ### Administrators
 
 Administrators can remove another player's Vendor Hopper for recovery or moderation, but private contents are not dropped to them.
+
+## Vendor Hopper Template and Buffer Slots
+
+Vendor Hopper has two types of internal slots:
+
+- Template slots;
+- Buffer slots.
+
+Template slots are owner-managed filter slots.
+
+Buffer slots are the working logistics inventory.
+
+Only Buffer slots participate in logistics output.
+
+Template slots are not automatically moved into other containers.
+
+When the owner breaks their own Vendor Hopper, both Template and Buffer contents are recovered.
 
 ## Public vs. Private Interfaces
 
@@ -176,7 +201,8 @@ Examples:
 - Vendor Machine Price slots
 - Vendor Machine Vault
 - Vendor Safe contents
-- Vendor Hopper contents
+- Vendor Hopper Template slots
+- Vendor Hopper Buffer slots
 
 Access to protected contents is controlled by ownership rules.
 
@@ -218,6 +244,8 @@ Examples include:
 - barrels
 - furnaces
 - ordinary hoppers
+- hopper minecarts
+- other vanilla containers
 
 When a player intentionally connects Vendor logistics to ordinary containers, those containers behave according to normal Minecraft rules.
 
@@ -229,13 +257,39 @@ Use ordinary containers carefully in public or shared areas.
 
 Vanilla hoppers are not owner-aware.
 
-Because of that, they are not trusted for private Vendor storage.
+Because of that, they are not trusted for extracting from private Vendor storage.
 
-Protected Vendor blocks do not allow ordinary vanilla hoppers to freely access private Vendor inventories.
+Vanilla hoppers cannot drain protected Vendor Machine, Vendor Safe, or Vendor Hopper contents.
+
+However, vanilla hoppers may feed items into a Vendor Hopper as an input gateway.
+
+Items entering a Vendor Hopper from vanilla automation must still pass the Vendor Hopper Template and Buffer rules.
 
 For details, see:
 
 - [[Vanilla Hopper Compatibility]]
+
+## Hopper Minecarts
+
+Hopper minecarts are also not owner-aware.
+
+They cannot extract items from protected Vendor storage.
+
+Vendor Hopper can receive items from hopper minecarts as an input source, but hopper minecarts cannot drain Vendor Hopper contents.
+
+Items entering a Vendor Hopper from hopper minecarts must still pass the Vendor Hopper Template and Buffer rules.
+
+## Dropped Items
+
+Vendor Hopper can collect dropped item entities from the world using vanilla-like hopper pickup behavior.
+
+Dropped items are treated as input into the Vendor Hopper.
+
+They must pass Template and Buffer rules.
+
+If an exposed Vendor Hopper is placed in a public area, other players may be able to throw unwanted items into it.
+
+Use Template slots, covers, protected layouts, or controlled input paths to reduce unwanted item intake.
 
 ## Ownership and Item Transfer
 
@@ -247,6 +301,8 @@ For example:
 - a Vendor Hopper owned by Bob cannot access Alice's Vendor Safe;
 - Alice's Vendor Machine can use Alice's trusted Vendor infrastructure;
 - Bob's Vendor blocks are not trusted by Alice's Vendor blocks.
+
+Ordinary vanilla automation may feed items into Vendor Hopper, but it must not extract from private Vendor infrastructure.
 
 ## Common Examples
 
@@ -274,13 +330,25 @@ The ownership does not match.
 
 The Vendor Hopper cannot access the Vendor Safe as a trusted Vendor block.
 
+### Public Input Into Vendor Hopper
+
+A player leaves a Vendor Hopper exposed in a public area.
+
+Other players may be able to throw items into it.
+
+This does not give them access to the Vendor Hopper contents, but it can add unwanted items to the owner's logistics system.
+
+Use Template slots or protected layouts if this matters.
+
 ## Best Practices
 
 - Place Vendor blocks only where you want to build protected infrastructure.
 - Keep private Vendor storage separate from public vanilla containers unless you intentionally connect them.
 - Use Vendor Hoppers for owner-aware logistics.
 - Use Vendor Safes for protected storage and commercial buffers.
-- Do not rely on ordinary vanilla hoppers for private Vendor storage.
+- Use Template slots to filter Vendor Hopper input.
+- Cover or protect exposed Vendor Hopper inputs in public areas.
+- Do not rely on ordinary vanilla hoppers for extracting from private Vendor storage.
 - Make sure all Vendor blocks in an automated system belong to the same owner.
 
 ## Related Pages
