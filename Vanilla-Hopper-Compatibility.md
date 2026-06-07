@@ -4,7 +4,7 @@ This page explains how ordinary vanilla hoppers interact with Domestia Vendor Ch
 
 The short version:
 
-> Vanilla hoppers are not trusted for private Vendor storage. Use Vendor Hopper for owner-aware logistics.
+> Vanilla hoppers may feed items into Vendor Hopper, but they are not trusted for extracting from private Vendor storage.
 
 ## Main Principle
 
@@ -18,7 +18,7 @@ A vanilla hopper does not know:
 - whether the nearby storage belongs to another player;
 - whether it is part of a protected shop system.
 
-Because of that, ordinary vanilla hoppers are not allowed to freely access protected Vendor inventories.
+Because of that, ordinary vanilla hoppers are not allowed to freely extract from protected Vendor inventories.
 
 ## Why This Matters
 
@@ -33,7 +33,7 @@ Vendor blocks may contain:
 - commercial supplies;
 - sales revenue.
 
-If vanilla hoppers could freely insert into or extract from protected Vendor blocks, any player could potentially bypass private access rules by placing a hopper nearby.
+If vanilla hoppers could freely extract from protected Vendor blocks, any player could potentially bypass private access rules by placing a hopper nearby.
 
 That would break the ownership model of the mod.
 
@@ -98,17 +98,49 @@ Vendor Safe is private protected storage.
 
 Vanilla hoppers cannot freely insert into or extract from Vendor Safe contents.
 
-This prevents ordinary hoppers from bypassing the owner-only access rule.
+This prevents ordinary hoppers from bypassing the owner-only access rule or using the safe as uncontrolled public storage.
 
 Use Vendor Hopper or owner-matched Vendor logistics when automatic item movement is needed.
 
 ## Vendor Hopper and Vanilla Hoppers
 
-Vendor Hopper is itself a protected private logistics block.
+Vendor Hopper is a protected private logistics block, but it is also designed to act as a controlled input gateway.
 
-Vanilla hoppers cannot freely access Vendor Hopper contents.
+Vanilla hoppers can feed items into a Vendor Hopper.
 
-This prevents ordinary hoppers from siphoning items out of a private logistics chain.
+Vanilla hoppers cannot extract items from a Vendor Hopper.
+
+This allows ordinary vanilla automation to send items into owner-protected Vendor logistics without allowing vanilla hoppers to drain private logistics buffers.
+
+## Vanilla Hopper Feeding Vendor Hopper
+
+A vanilla hopper may insert items into a Vendor Hopper.
+
+For example:
+
+    [ Vanilla Hopper ] -> [ Vendor Hopper ]
+
+or:
+
+    [ Vanilla Hopper ]
+    [ Vendor Hopper  ]
+
+Items entering from a vanilla hopper must still pass the Vendor Hopper Template and Buffer rules.
+
+If the item is not accepted by those rules, it remains in the vanilla hopper.
+
+## Vanilla Hopper Extracting From Vendor Hopper
+
+A vanilla hopper cannot extract items from a Vendor Hopper.
+
+For example:
+
+    [ Vendor Hopper  ]
+    [ Vanilla Hopper ]
+
+Blocked.
+
+This prevents ordinary hoppers from siphoning items out of private Vendor logistics.
 
 ## Vendor Hopper Pulling From Vanilla Containers
 
@@ -131,18 +163,36 @@ For example:
 
     [ Vendor Hopper ] -> [ Regular Chest ]
 
-This is also allowed.
+This is allowed.
 
 Once items enter an ordinary vanilla container, those items follow normal Minecraft behavior.
 
+## Vendor Hopper and Dropped Items
+
+Vendor Hopper can collect dropped item entities from the world using vanilla-like hopper pickup behavior.
+
+Items collected from the world must pass the Vendor Hopper Template and Buffer rules.
+
+If no allowed Buffer slot has room, the item remains in the world.
+
+## Vendor Hopper and Hopper Minecarts
+
+Vendor Hopper can receive items from hopper minecarts as an input source.
+
+Hopper minecarts cannot extract items from a Vendor Hopper.
+
+Vendor Hopper does not push items into hopper minecarts.
+
+This makes hopper minecarts useful for feeding Vendor Hopper from farm systems without allowing them to drain private Vendor logistics.
+
 ## Important Difference
 
-There is an important difference between these two situations:
+There is an important difference between these situations:
 
-- Vendor Hopper intentionally pulls from or pushes into a regular container.
-- A vanilla hopper tries to access protected Vendor storage.
+- Vendor Hopper intentionally accepts input from vanilla automation.
+- Vanilla automation tries to extract from protected Vendor storage.
 
-The first is allowed.
+The first is allowed when the target is Vendor Hopper.
 
 The second is blocked.
 
@@ -158,6 +208,7 @@ Examples include:
 - droppers;
 - dispensers;
 - ordinary hoppers;
+- hopper minecarts;
 - other vanilla inventory blocks.
 
 If a player intentionally routes Vendor logistics into one of these containers, that container behaves like normal Minecraft storage.
@@ -174,9 +225,10 @@ Use vanilla hoppers when working with:
 - ordinary storage systems;
 - public collection systems;
 - non-private item movement;
-- vanilla container chains.
+- vanilla container chains;
+- feeding items into Vendor Hopper.
 
-Do not rely on vanilla hoppers for private Vendor storage.
+Do not rely on vanilla hoppers for extracting from private Vendor storage.
 
 ## When To Use Vendor Hoppers
 
@@ -189,6 +241,7 @@ Vendor Hopper is appropriate for:
 - moving items between Vendor Safes;
 - connecting Vendor Machines to protected storage;
 - building owner-aware commercial logistics;
+- accepting input from ordinary vanilla automation;
 - integrating Vendor infrastructure with ordinary storage intentionally.
 
 ## Common Examples
@@ -229,6 +282,25 @@ Blocked.
 
 Vanilla hopper cannot drain the Vendor Machine Vault or other internal slots.
 
+### Vanilla Hopper Feeding Vendor Hopper
+
+    [ Vanilla Hopper ] -> [ Vendor Hopper ]
+
+Allowed.
+
+The vanilla hopper can feed items into Vendor Hopper.
+
+Items must pass the Vendor Hopper Template and Buffer rules.
+
+### Vanilla Hopper Under Vendor Hopper
+
+    [ Vendor Hopper  ]
+    [ Vanilla Hopper ]
+
+Blocked.
+
+Vanilla hopper cannot extract from Vendor Hopper.
+
 ### Vendor Hopper Pulling From Chest
 
     [ Regular Chest  ]
@@ -261,13 +333,31 @@ Allowed only when ownership matches and Vendor Machine slot rules allow the tran
 
 Vendor Machine Stock, Price, and Vault boundaries are still respected.
 
+### Hopper Minecart Feeding Vendor Hopper
+
+    [ Hopper Minecart ]
+    [ Vendor Hopper   ]
+
+Allowed.
+
+Vendor Hopper can receive items from hopper minecarts as input.
+
+### Hopper Minecart Extracting From Vendor Hopper
+
+Blocked.
+
+Hopper minecart cannot drain Vendor Hopper contents.
+
 ## Security Notes
 
 Vanilla hopper restrictions are not a bug.
 
 They are part of the privacy model of the mod.
 
-Without these restrictions, ordinary hoppers could bypass owner-only storage rules.
+The rule is:
+
+- vanilla automation may feed items into Vendor Hopper;
+- vanilla automation must not extract items from private Vendor infrastructure.
 
 Protected automation should be built with Vendor blocks that understand ownership.
 
@@ -291,17 +381,35 @@ Use Vendor Safe or Vendor Hopper systems for protected payment collection.
 
 ### My Vanilla Hopper Does Not Insert Into Vendor Hopper
 
+Check the Vendor Hopper Template and Buffer rules.
+
+If the item is not accepted by the current templates, it will remain in the vanilla hopper.
+
+### My Vanilla Hopper Does Not Drain Vendor Hopper
+
 This is expected.
 
-Vendor Hopper is a private logistics block.
+Vendor Hopper is protected from vanilla hopper extraction.
 
 ### My Vendor Hopper Pulls From a Vanilla Hopper Above It
 
-This may happen because Vendor Hopper can pull from ordinary containers above it.
+This is expected.
 
-In that case, the Vendor Hopper is performing the pull.
+Vendor Hopper can accept input from ordinary vanilla automation.
 
-The vanilla hopper is not being granted protected access to the Vendor Hopper.
+Items still must pass Template and Buffer rules.
+
+### My Hopper Minecart Feeds Vendor Hopper
+
+This is expected.
+
+Vendor Hopper can receive input from hopper minecarts.
+
+### My Hopper Minecart Does Not Drain Vendor Hopper
+
+This is expected.
+
+Hopper minecarts are not allowed to extract from Vendor Hopper.
 
 ### Items Entered an Ordinary Chest
 
@@ -313,12 +421,14 @@ Use protected Vendor storage if the items should remain private.
 
 ## Best Practices
 
-- Use Vendor Hopper for private logistics.
+- Use Vendor Hopper as the gateway between vanilla automation and protected Vendor logistics.
+- Use Template slots to filter unwanted items.
 - Use Vendor Safe for protected storage.
 - Use Vendor Machine for controlled sales.
-- Use vanilla hoppers only for ordinary, non-private automation.
+- Use vanilla hoppers only for ordinary automation or feeding Vendor Hopper.
 - Do not place ordinary containers in public areas if they will receive valuable shop items.
 - Keep protected Vendor infrastructure owner-matched.
+- Cover or protect exposed Vendor Hopper inputs if unwanted item drops are a concern.
 - Test complex logistics layouts before opening a shop to buyers.
 
 ## Related Pages
