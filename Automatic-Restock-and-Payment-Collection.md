@@ -6,7 +6,8 @@ The goal is simple:
 
 - keep products available for buyers;
 - move payments out of the Vendor Machine;
-- preserve ownership and protected access rules.
+- preserve ownership and protected access rules;
+- use ordinary vanilla automation only where it is safe to do so.
 
 ## Basic Concept
 
@@ -37,15 +38,23 @@ If ownership does not match, the blocks do not participate in protected logistic
 
 This prevents other players from using their own Vendor blocks to access your shop storage.
 
-## Vanilla Hoppers
+## Vanilla Automation
 
-Ordinary vanilla hoppers are not used for private Vendor storage.
+Ordinary vanilla automation is not owner-aware.
 
-They cannot directly access protected Vendor Machine, Vendor Safe, or Vendor Hopper contents.
+Vanilla hoppers and hopper minecarts cannot extract from private Vendor storage.
 
-Use **Vendor Hopper** when you need owner-aware item movement.
+However, they may be used as input sources for **Vendor Hopper**.
 
-Use regular containers only when you intentionally want to connect Vendor logistics to ordinary storage.
+This means:
+
+- vanilla hoppers can feed items into Vendor Hopper;
+- hopper minecarts can feed items into Vendor Hopper;
+- dropped items can be collected by Vendor Hopper;
+- vanilla automation cannot drain Vendor Hopper;
+- vanilla automation cannot drain Vendor Machine or Vendor Safe.
+
+Use **Vendor Hopper** as the gateway between ordinary automation and protected Vendor logistics.
 
 ## Simple Automatic Restock
 
@@ -137,11 +146,52 @@ Vendor Hoppers are useful when the shop layout needs more flexibility than a sim
 A Vendor Hopper can:
 
 - move items from regular containers;
+- accept input from vanilla hoppers;
+- accept input from hopper minecarts;
+- collect dropped items like a vanilla hopper;
+- filter incoming items through Template and Buffer slots;
 - move items into regular containers;
 - interact with Vendor Machines, Vendor Safes, and other Vendor Hoppers when ownership matches;
 - help build more complex restock and payment routing systems.
 
 Vendor Hoppers still respect protected Vendor ownership rules.
+
+## Vendor Hopper Templates and Buffer
+
+Vendor Hopper has two rows of internal slots:
+
+    [ Template ][ Template ][ Template ][ Template ][ Template ]
+    [ Buffer   ][ Buffer   ][ Buffer   ][ Buffer   ][ Buffer   ]
+
+The upper row contains **Template** slots.
+
+The lower row contains **Buffer** slots.
+
+Template slots define optional item filters.
+
+Buffer slots are the working logistics inventory.
+
+Only Buffer slots are used for output.
+
+Template slots are not automatically moved into other containers.
+
+## Vendor Hopper Input Filtering
+
+When an item enters a Vendor Hopper, the hopper checks its Template slots.
+
+If the item matches one or more Template slots:
+
+- the item can be inserted only into the corresponding linked Buffer slots;
+- matching Template slots are checked from left to right;
+- duplicate Template items are allowed.
+
+If the item does not match any Template slot:
+
+- the item can be inserted only into a Buffer slot whose linked Template slot is empty.
+
+If no matching or allowed Buffer slot has room, the item is not accepted.
+
+This allows the owner to reduce unwanted item intake from exposed inputs, farms, vanilla hoppers, hopper minecarts, or dropped item collection.
 
 ## Vendor Hopper With Restock
 
@@ -156,7 +206,59 @@ For example:
 
 In this kind of setup, the owner intentionally connects ordinary storage to protected shop infrastructure.
 
+Items entering the Vendor Hopper must pass its Template and Buffer rules.
+
 When regular containers are involved, make sure the layout matches your intended access and security model.
+
+## Vendor Hopper With Vanilla Hopper Input
+
+A vanilla hopper can feed items into Vendor Hopper.
+
+For example:
+
+    [ Vanilla Hopper ]
+    [ Vendor Hopper  ]
+    [ Vendor Safe    ]
+
+The vanilla hopper provides input.
+
+The Vendor Hopper applies Template and Buffer rules.
+
+Allowed items may then move into trusted Vendor storage.
+
+The vanilla hopper cannot extract items from the Vendor Hopper.
+
+## Vendor Hopper With Hopper Minecart Input
+
+A hopper minecart can feed items into Vendor Hopper.
+
+For example:
+
+    [ Hopper Minecart ]
+    [ Vendor Hopper   ]
+    [ Vendor Safe     ]
+
+This is useful for farm systems and moving collection setups.
+
+The hopper minecart cannot extract items from the Vendor Hopper.
+
+Items entering from the hopper minecart must pass Template and Buffer rules.
+
+## Vendor Hopper With Dropped Item Collection
+
+Vendor Hopper can collect dropped items from the world using vanilla-like hopper pickup behavior.
+
+For example:
+
+    [ Dropped Items ]
+    [ Vendor Hopper ]
+    [ Vendor Safe   ]
+
+Dropped items must pass Template and Buffer rules.
+
+If no allowed Buffer slot has room, the item remains in the world.
+
+This is useful for simple collection systems, but exposed inputs in public areas may receive unwanted items.
 
 ## Vendor Hopper With Payment Collection
 
@@ -226,6 +328,37 @@ The lower safe receives payments.
 
 This is the recommended first automated shop setup.
 
+### Vanilla Feeder Into Protected Storage
+
+    [ Vanilla Hopper ]
+    [ Vendor Hopper  ]
+    [ Vendor Safe    ]
+
+The vanilla hopper feeds items into the Vendor Hopper.
+
+The Vendor Hopper applies Template and Buffer rules before moving accepted items into protected storage.
+
+### Farm Collection With Hopper Minecart
+
+    [ Farm Output / Track ]
+    [ Hopper Minecart    ]
+    [ Vendor Hopper      ]
+    [ Vendor Safe        ]
+
+The hopper minecart feeds items into the Vendor Hopper.
+
+The Vendor Hopper filters and routes accepted items into protected storage.
+
+### Dropped Item Collection
+
+    [ Dropped Items ]
+    [ Vendor Hopper ]
+    [ Vendor Safe   ]
+
+Vendor Hopper collects dropped items using vanilla-like pickup behavior.
+
+Use Template slots if unwanted items are a concern.
+
 ### Extended Logistics
 
     [ Storage / Supply System ]
@@ -261,7 +394,7 @@ Check the following:
 - the Vendor Machine Vault contains payment items;
 - the relevant chunk is loaded.
 
-### Wrong Items Are Not Inserted
+### Wrong Items Are Not Inserted Into Vendor Machine
 
 This is expected.
 
@@ -279,13 +412,43 @@ Configure the product manually first.
 
 Recently sold-out positions can be restocked during an active Sales session, but empty positions are forgotten after the session ends.
 
-### Vanilla Hopper Does Nothing
+### Vanilla Hopper Does Not Insert Into Vendor Safe
 
-This is expected for protected Vendor storage.
+This is expected.
 
-Ordinary vanilla hoppers cannot freely access private Vendor inventories.
+Vendor Safe is protected storage.
 
-Use Vendor Hoppers for owner-aware logistics.
+Use Vendor Hopper as the input gateway if you need to connect vanilla automation to protected logistics.
+
+### Vanilla Hopper Does Not Insert Into Vendor Machine
+
+This is expected.
+
+Vendor Machine has protected Stock, Price, and Vault rules.
+
+Use Vendor Safe or Vendor Hopper systems for protected restock and payment collection.
+
+### Vanilla Hopper Does Not Drain Vendor Hopper
+
+This is expected.
+
+Vanilla hoppers may feed Vendor Hopper, but they cannot extract from it.
+
+### Hopper Minecart Does Not Drain Vendor Hopper
+
+This is expected.
+
+Hopper minecarts may feed Vendor Hopper, but they cannot extract from it.
+
+### Vendor Hopper Does Not Accept an Item
+
+Check the following:
+
+- Template and Buffer rules;
+- whether the item matches a Template slot;
+- whether a matching Buffer slot has room;
+- whether unmatched items are allowed by empty Template lanes;
+- whether all Template lanes are filled with other item types.
 
 ### Items Move Into an Ordinary Container
 
@@ -293,14 +456,31 @@ If a Vendor Hopper is connected to a regular container, normal vanilla container
 
 This is considered an intentional design choice by the owner.
 
+## Public Input Warning
+
+Vendor Hopper can accept dropped items and input from vanilla automation.
+
+This is useful, but it also means an exposed Vendor Hopper input can receive unwanted items.
+
+In public areas, players should:
+
+- use Template slots to filter accepted items;
+- cover or protect exposed inputs;
+- avoid leaving important logistics intake points open to public item drops.
+
+Vendor Hopper protects against unauthorized extraction, but it does not make public item input impossible.
+
 ## Best Practices
 
 - Use Vendor Safes for protected supply and payment storage.
 - Use Vendor Hoppers when you need flexible logistics.
+- Use Template slots to filter unwanted items.
 - Keep public containers separate from private commercial storage unless you intentionally connect them.
+- Use Vendor Hopper as the gateway between vanilla automation and protected Vendor logistics.
 - Check ownership when building multi-block shop systems.
 - Keep the front of the Vendor Machine accessible to buyers.
 - Keep the back of the Vendor Machine accessible to the owner.
+- Cover or protect exposed Vendor Hopper inputs in public areas.
 - Leave room around the machine for future redstone or logistics upgrades.
 
 ## Related Pages
