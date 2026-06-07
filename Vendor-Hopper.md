@@ -2,7 +2,7 @@
 
 The **Vendor Hopper** is an owner-protected logistics block in Domestia Vendor Choice.
 
-It is designed to move items for player trading infrastructure while respecting Vendor ownership rules.
+It is designed to move items for player trading infrastructure while respecting Vendor ownership rules. It also supports simple built-in filtering through Template and Buffer slots.
 
 ## Purpose
 
@@ -13,6 +13,7 @@ Vendor Hoppers are designed for:
 - protected payment routing;
 - item movement between trusted Vendor blocks;
 - controlled integration with ordinary vanilla containers;
+- filtered item intake;
 - more flexible commercial infrastructure layouts.
 
 A Vendor Hopper is similar in purpose to a vanilla hopper, but it is built for owner-aware trading systems.
@@ -43,11 +44,96 @@ In general:
 - administrators can remove another player’s Vendor Hopper for recovery or moderation, but do not receive its contents;
 - the owner can break their own Vendor Hopper and recover stored contents.
 
-## Storage
+## Storage and Filtering
 
-A Vendor Hopper works as a private **5-slot logistics container**.
+A Vendor Hopper has two rows of internal slots:
 
-It can temporarily hold items while moving them between connected inventories.
+    [ Template ][ Template ][ Template ][ Template ][ Template ]
+    [ Buffer   ][ Buffer   ][ Buffer   ][ Buffer   ][ Buffer   ]
+
+The upper row contains **Template** slots.
+
+The lower row contains **Buffer** slots.
+
+### Template Slots
+
+Template slots define optional item filters.
+
+Each Template slot:
+
+- can hold only one item;
+- is configured manually by the owner;
+- is linked to the Buffer slot directly below it;
+- is never used as logistics output;
+- is not automatically filled by logistics.
+
+Template items are used as filters, not as items to be moved by the hopper.
+
+### Buffer Slots
+
+Buffer slots are the working inventory of the Vendor Hopper.
+
+Only Buffer slots are used for logistics output.
+
+Items that pass the Vendor Hopper input rules are stored in Buffer slots before being moved onward.
+
+## Input Rules
+
+When an item enters a Vendor Hopper, the hopper checks its Template slots.
+
+If the item matches one or more Template slots:
+
+- the item can be inserted only into the corresponding linked Buffer slots;
+- matching Template slots are checked from left to right;
+- duplicate Template items are allowed.
+
+If the item does not match any Template slot:
+
+- the item can be inserted only into a Buffer slot whose linked Template slot is empty.
+
+If no matching or allowed Buffer slot has room, the item is not accepted.
+
+## Filtering Examples
+
+### No Templates
+
+    [ Empty ][ Empty ][ Empty ][ Empty ][ Empty ]
+    [  Any ][  Any  ][  Any  ][  Any  ][  Any  ]
+
+If all Template slots are empty, the Vendor Hopper behaves like an unfiltered logistics buffer.
+
+It can accept different item types into available Buffer slots.
+
+### Single Template With Open Slots
+
+    [ Emerald ][ Empty ][ Empty ][ Empty ][ Empty ]
+    [ Buffer  ][ Buffer][ Buffer][ Buffer][ Buffer]
+
+Emeralds go only into the first Buffer slot.
+
+Other items may still go into Buffer slots linked to empty Template slots.
+
+### Strict Emerald Filter
+
+    [ Emerald ][ Emerald ][ Emerald ][ Emerald ][ Emerald ]
+    [ Buffer  ][ Buffer  ][ Buffer  ][ Buffer  ][ Buffer  ]
+
+Only emeralds can pass through this Vendor Hopper.
+
+Other items are rejected because there are no empty Template lanes for unmatched items.
+
+### Mixed Filter
+
+    [ Emerald ][ Diamond ][ Oak Log ][ Empty ][ Empty ]
+    [ Buffer  ][ Buffer  ][ Buffer  ][ Buffer][ Buffer]
+
+Emeralds go into the Emerald lane.
+
+Diamonds go into the Diamond lane.
+
+Oak Logs go into the Oak Log lane.
+
+Unmatched items can use only the lanes with empty Templates.
 
 ## Direction
 
@@ -70,10 +156,27 @@ Items are pushed in the direction the Vendor Hopper is facing.
 Vendor Hopper can:
 
 - pull items from a container above it;
+- pick up dropped items from the world like a vanilla hopper;
+- pull items from a hopper minecart in its pickup area;
+- accept input from vanilla hoppers;
 - push items into a container in its output direction;
 - move items gradually over time;
 - work with regular vanilla containers;
-- work with trusted Vendor blocks when ownership matches.
+- work with trusted Vendor blocks when ownership matches;
+- filter input using Template and Buffer slots.
+
+## Dropped Item Pickup
+
+Vendor Hopper can pick up dropped item entities from the world using vanilla-like hopper pickup behavior.
+
+This means:
+
+- items dropped directly into the hopper pickup area can be collected;
+- items on a full solid block above the hopper are not collected;
+- items must still pass the Template and Buffer rules;
+- if no allowed Buffer slot has room, the item remains in the world.
+
+This behavior is useful for farms, manual item drops, and simple collection systems.
 
 ## Interaction With Regular Containers
 
@@ -87,6 +190,37 @@ For example:
 - a Vendor Hopper can push items into a regular chest or barrel in its output direction.
 
 If the owner routes items into an unprotected container, that is considered an intentional design choice by the owner.
+
+## Interaction With Vanilla Hoppers
+
+Vanilla hoppers can feed items into a Vendor Hopper.
+
+This allows ordinary vanilla automation to send items into owner-protected Vendor logistics.
+
+However:
+
+- vanilla hoppers cannot extract items from a Vendor Hopper;
+- Vendor Hopper does not push items into vanilla hoppers;
+- items entering from vanilla hoppers must pass the Template and Buffer rules.
+
+This makes vanilla hoppers useful as input feeders without allowing them to drain private Vendor logistics.
+
+For more details, see:
+
+- [[Vanilla Hopper Compatibility]]
+- [[Protected Logistics Rules]]
+
+## Interaction With Hopper Minecarts
+
+Vendor Hopper can receive items from hopper minecarts as an input source.
+
+This is useful for farm systems and moving collection setups.
+
+However:
+
+- hopper minecarts cannot extract items from a Vendor Hopper;
+- Vendor Hopper does not push items into hopper minecarts;
+- items entering from hopper minecarts must pass the Template and Buffer rules.
 
 ## Interaction With Vendor Blocks
 
@@ -138,22 +272,33 @@ Vendor Hoppers can interact with other Vendor Hoppers when ownership matches.
 
 This allows private logistics chains to be built from multiple Vendor Hoppers.
 
+When one Vendor Hopper sends items into another Vendor Hopper, the receiving hopper still applies its Template and Buffer rules.
+
 Vendor Hoppers owned by different players do not interact with each other as trusted Vendor blocks.
 
-## Vanilla Hopper Access
+## Template Protection
 
-Vanilla hoppers cannot access the contents of a Vendor Hopper.
+Template slots are not logistics storage.
 
-This is intentional.
+They are protected from automatic transfer.
 
-A vanilla hopper does not know who placed it, so it cannot safely participate in private owner-protected logistics.
+This means:
 
-Vendor Hopper may interact with regular containers, but ordinary vanilla hoppers are not allowed to freely insert into or extract from Vendor Hopper storage.
+- Template items are not pushed into other containers;
+- Template items are not pushed into Vendor Machines;
+- Template items are not pushed into Vendor Safes;
+- Template items are not pushed into other Vendor Hoppers;
+- Template items are not extracted by hopper minecarts or vanilla hoppers.
 
-For more details, see:
+Only Buffer slots participate in normal logistics output.
 
-- [[Vanilla Hopper Compatibility]]
-- [[Protected Logistics Rules]]
+## Shift-Click Behavior
+
+Shift-clicking from the player inventory into a Vendor Hopper sends items only into Buffer slots.
+
+This prevents accidental changes to Template slots.
+
+Template slots should be configured manually by the owner.
 
 ## Breaking Rules
 
@@ -162,6 +307,11 @@ Vendor Hopper breaking follows protected ownership rules.
 ### Owner
 
 The owner can break their own Vendor Hopper and recover its stored contents.
+
+This includes:
+
+- Buffer slot contents;
+- Template slot contents.
 
 ### Other Players
 
@@ -173,21 +323,18 @@ Administrators can remove another player’s Vendor Hopper for recovery or moder
 
 When an administrator breaks a Vendor Hopper, private contents are not dropped to the administrator.
 
-## Crafting
-
-Vendor Hopper uses a recipe based on the vanilla hopper pattern, but with a Vendor Safe as its protected storage component.
-
-For the exact recipe, see:
-
-- [[Crafting Recipes]]
-
 ## Notes
 
 - Vendor Hopper is intended for multiplayer survival trade infrastructure.
 - It is not just a decorative version of a vanilla hopper.
 - It is the owner-aware logistics component of the mod.
 - It can connect protected Vendor systems to ordinary containers when the owner intentionally builds that connection.
-- It should be used when ordinary vanilla hopper behavior would be unsafe for private commercial storage.
+- It can collect dropped items like a vanilla hopper.
+- It can receive input from vanilla hoppers and hopper minecarts.
+- It does not allow vanilla hoppers or hopper minecarts to extract from it.
+- Open Vendor Hopper inputs in public areas can still receive unwanted items, just like ordinary exposed hopper inputs.
+- Use Template slots to reduce unwanted item intake.
+- Cover or protect exposed inputs if you do not want other players to throw items into your logistics system.
 
 ## Related Pages
 
