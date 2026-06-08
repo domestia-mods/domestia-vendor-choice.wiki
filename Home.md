@@ -69,6 +69,7 @@ For protected automation, add **Vendor Safes** and **Vendor Hoppers**.
 
 ## Mod Status
 
-Domestia Vendor Choice is currently in beta and is being tested on the Domestia server.
+This mod is released and playable, but it is still being tested and balanced on the Domestia server. Recipes, block behavior, and documentation may continue to change as gameplay balance is refined.
+
 
 The mod is designed for multiplayer survival gameplay, where trust, ownership, trade, and protected infrastructure matter.
