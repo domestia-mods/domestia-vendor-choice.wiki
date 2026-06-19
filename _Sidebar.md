@@ -1,6 +1,6 @@
 # Wiki Contents
 
-## Ingridients
+## Core Resources
 
 - [[Vendor Scrap]]
 
