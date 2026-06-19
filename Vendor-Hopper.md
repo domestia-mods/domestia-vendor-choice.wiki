@@ -338,8 +338,6 @@ When an administrator breaks a Vendor Hopper, private contents are not dropped t
 
 ## Related Pages
 
-- [[Vendor Machine]]
-- [[Vendor Safe]]
 - [[Protected Logistics Rules]]
 - [[Vanilla Hopper Compatibility]]
 - [[Automatic Restock and Payment Collection]]
