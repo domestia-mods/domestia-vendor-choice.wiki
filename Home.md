@@ -47,7 +47,7 @@ For protected automation, add **Vendor Safes** and **Vendor Hoppers**.
 
 ## Wiki Contents
 
-### Ingridients
+### Core Resources
 
 - [[Vendor Scrap]]
 
