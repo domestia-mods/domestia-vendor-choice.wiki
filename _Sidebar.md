@@ -1,5 +1,9 @@
 # Wiki Contents
 
+## Ingridients
+
+- [[Vendor Scrap]]
+
 ## Blocks
 
 - [[Vendor Machine]]
