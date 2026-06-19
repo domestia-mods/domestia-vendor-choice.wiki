@@ -5,6 +5,7 @@
 - [[Vendor Machine]]
 - [[Vendor Safe]]
 - [[Vendor Hopper]]
+- [[Vendor Note]]
 
 ## Guides
 
