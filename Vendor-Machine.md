@@ -198,8 +198,6 @@ When an administrator breaks a Vendor Machine, private contents are not dropped 
 
 ## Related Pages
 
-- [[Vendor Safe]]
-- [[Vendor Hopper]]
 - [[Creating a Basic Shop]]
 - [[Automatic Restock and Payment Collection]]
 - [[Redstone Transaction Pulse]]
