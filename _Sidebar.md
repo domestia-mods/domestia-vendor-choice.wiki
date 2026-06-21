@@ -10,6 +10,7 @@
 - [[Vendor Safe]]
 - [[Vendor Hopper]]
 - [[Vendor Note]]
+- [[Vendor Holo Display]]
 
 ## Guides
 
