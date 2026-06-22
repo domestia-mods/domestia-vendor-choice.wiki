@@ -68,7 +68,7 @@ The Vault section is the equivalent of a chest where payments from buyers are de
 - If the Vault is full, the transaction will not happen even if the purchased item is in stock and the buyer has enough money.
 - To continue making sales, the seller must free up the Vault so it can accept payments, either manually or through automation.
 
-## Automation
+## Functionality
 
 Like many other blocks in the game, Vendor Machine can interact with other blocks depending on their type and functionality.
 
@@ -112,12 +112,20 @@ This allows secondary automation to be triggered when a transaction is completed
 
 It is no different from any other redstone pulse in the game. Everything that follows is entirely the product of your creativity and imagination.
 
+### Naming
+
+You can change the label on the back panel of the Vendor Machine using an anvil.
+
+- You can set any name that can be entered, including special characters supported by the game font.
+- You can set a name of any valid length, but when displayed on the back side of the block, it will be trimmed to 16 characters with an ellipsis at the end.
+- The owner name shown in the same place cannot be changed. It is assigned when the block is placed and binds the block to the player who placed it.
+
 ### Gallery
 
 ...
 
 ### Related Pages
 
-[[Recipes]]
-[[Protected Logistics Rules]]
-[[Ownership and Access Rules]]
+- [[Recipes]]
+- [[Protected Logistics Rules]]
+- [[Ownership and Access Rules]]
