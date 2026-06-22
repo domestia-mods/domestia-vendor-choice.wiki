@@ -21,7 +21,7 @@
 
 ## Reference
 
-[[Recipes]]
+- [[Recipes]]
 - [[Ownership and Access Rules]]
 - [[Protected Logistics Rules]]
 - [[Vanilla Hopper Compatibility]]
