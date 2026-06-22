@@ -1,5 +1,12 @@
 # General Information
 
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_block.png"
+  alt="Vendor Machine block"
+  align="right"
+  width="240"
+/>
+
 Vendor Machine is a block designed for direct trade transactions between players.
 
 Using the setup interface located on the back side of the block, the owner of the Vendor Machine (the seller) can list up to 5 different kinds of goods in a single block and set their purchase price in whatever form works for them.
@@ -8,25 +15,49 @@ The listed item is automatically displayed in the "showcase" on the front panel 
 
 Using the purchase interface on the front side of the block, a buyer can purchase one of the displayed goods by paying the listed price.
 
-## Crafting and Breaking
+- **Name:** Vendor Machine
+- **Category:** Functional blocks
+- **ID:** `domestia_vendor_choice:vendor_machine`
+
+<br clear="all" />
+
+# Crafting and Breaking
 
 See the [[Recipes]] page in the wiki for the Vendor Machine crafting recipe.
 
 When broken in game, Vendor Machine follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Ownership and Access Rules]] page in the wiki.
 
-## Ownership and Privacy
+<br clear="all" />
+
+# Ownership and Privacy
 
 Vendor Machine follows all basic ownership rules for Domestia Vendor Choice objects.
 
 For details, see the [[Ownership and Access Rules]] page in the wiki.
 
-## Interfaces
+<br clear="all" />
+
+# Interfaces
 
 Vendor Machine has two interfaces.
 
-### Sales Interface
+<br clear="all" />
+
+## Sales Interface
 
 This interface is located on the front side of the block, in the same place where the item for sale is displayed as a showcase. The Sales Interface is available to everyone.
+
+<p align="center">
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_interface_selling-001.png"
+  alt="Vendor Machine block"
+  width="340"
+/> <img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_interface_selling-002.png"
+  alt="Vendor Machine block"
+  width="340"
+/>
+</p>
 
 The buyer can see the item price in the first column of the interface. The item itself and the number of units in stock are shown in the second column, opposite the "price tags."
 
@@ -46,9 +77,23 @@ The deal is completed by pressing the Checkout button. The selected item, in the
 - Within a single session, you can make as many deals as you want as long as the Vendor Machine has goods for sale and room to accept payment.
 - If the transaction cannot be completed, Vendor Machine will report the reason.
 
-### Control Interface
+<br clear="all" />
+
+## Control Interface
 
 The Control Interface of the Vendor Machine is located on the back side of the block, where the player-owner name is shown. The Control Interface is available only to the owner.
+
+<p align="center">
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_interface_control-001.png"
+  alt="Vendor Machine block"
+  width="340"
+/> <img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_interface_control-002.png"
+  alt="Vendor Machine block"
+  width="340"
+/>
+</p>
 
 In the stock column, the seller can place up to five different types of goods for sale.
 
@@ -68,11 +113,15 @@ The Vault section is the equivalent of a chest where payments from buyers are de
 - If the Vault is full, the transaction will not happen even if the purchased item is in stock and the buyer has enough money.
 - To continue making sales, the seller must free up the Vault so it can accept payments, either manually or through automation.
 
-## Functionality
+<br clear="all" />
+
+# Functionality
 
 Like many other blocks in the game, Vendor Machine can interact with other blocks depending on their type and functionality.
 
-### Restock
+<br clear="all" />
+
+## Restock
 
 Vendor Machine can automatically load goods into stock from an appropriate block, such as a hopper or Vendor Safe, placed above the Vendor Machine.
 
@@ -86,7 +135,9 @@ Vendor Machine can automatically load goods into stock from an appropriate block
 
 For additional details, see the [[Protected Logistics Rules]] page in the wiki.
 
-### Vault Drain
+<br clear="all" />
+
+## Vault Drain
 
 Vendor Machine can automatically unload the contents of its Vault the same way regular chests and similar blocks do. However, several conditions must be met.
 
@@ -97,7 +148,9 @@ It is possible to drain the Vault of one Vendor Machine into the Stock of anothe
 
 For additional details, see the [[Protected Logistics Rules]] page in the wiki.
 
-### Redstone Transaction Pulse
+<br clear="all" />
+
+## Redstone Transaction Pulse
 
 When a successful transaction is completed, meaning all conditions are met, the item has been transferred to the buyer, and the Vendor Machine has received payment, the Vendor Machine block initiates a short redstone transaction pulse.
 
@@ -112,19 +165,77 @@ This allows secondary automation to be triggered when a transaction is completed
 
 It is no different from any other redstone pulse in the game. Everything that follows is entirely the product of your creativity and imagination.
 
-### Naming
+<br clear="all" />
+
+## Naming
 
 You can change the label on the back panel of the Vendor Machine using an anvil.
+
+<p align="center">
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_naming-001.png"
+  alt="Vendor Machine block"
+  width="340"
+/> <img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_naming-002.png"
+  alt="Vendor Machine block"
+  width="340"
+/>
+</p>
 
 - You can set any name that can be entered, including special characters supported by the game font.
 - You can set a name of any valid length, but when displayed on the back side of the block, it will be trimmed to 16 characters with an ellipsis at the end.
 - The owner name shown in the same place cannot be changed. It is assigned when the block is placed and binds the block to the player who placed it.
 
-### Gallery
+<br clear="all" />
 
-...
+# Gallery
 
-### Related Pages
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_gallery-001.png"
+  alt="Vendor Machine block"
+  align="left"
+  width="50%"
+/>
+**Small private shop.**
+
+Uses 3 Vendor Machines, other blocks from this mod, and blocks from Domestia Player Choice mod. In the back of the shop, inside a closed-off area, each Vendor Machine has automatic restock, and all profits are automatically collected into one shared Vendor Safe through Vendor Hoppers.
+<br clear="all" />
+
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_gallery-002.png"
+  alt="Vendor Machine block"
+  align="left"
+  width="50%"
+/>
+**Shop attached to a bee farm.**
+
+A classic Minecraft bee farm for producing honey and honeycombs, but with Vendor Hoppers used instead of vanilla hoppers. All collection is routed into a Vendor Safe, which then automatically restocks the Vendor Machine. Profits are drained into a closed-off area, into a Vendor Safe.
+<br clear="all" />
+
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_gallery-003.png"
+  alt="Vendor Machine block"
+  align="left"
+  width="50%"
+/>
+**Self-service restaurant.**
+
+Multiple Vendor Machines with automatic restock, plus a shared drain for all revenue through Vendor Hoppers into one common Vendor Safe. It is nice when a server has a player who loves cooking and is not too greedy about profit. With a restaurant like this, you do not need to build your own kitchen at all — ingredient-wise, eating at the restaurant is cheaper.
+<br clear="all" />
+
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_machine_gallery-004.png"
+  alt="Vendor Machine block"
+  align="left"
+  width="50%"
+/>
+**Trading post at spawn.**
+
+For new players. Sells various starter kits with essential supplies for newly arrived players at purely symbolic prices, such as a couple of logs and some sand. Symbolic payments are automatically disposed of through the Trash Can from MrCrayfish's Furniture Mod. Five shulker boxes with different contents: pickaxes, torches, a bed, and a cat in a bag for the greediest freebie hunters — literally. The price determines the quantity and quality of the assortment. Other blocks from this mod and from Domestia Player Choice were also used.
+<br clear="all" />
+
+# Related Pages
 
 - [[Recipes]]
 - [[Protected Logistics Rules]]
