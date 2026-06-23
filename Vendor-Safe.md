@@ -1,153 +1,146 @@
-# Vendor Safe
+# General Information
 
-The **Vendor Safe** is a private owner-protected storage block in Domestia Vendor Choice.
+<a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_block.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_block.png?raw=true"
+  alt="Vendor Safe block"
+  align="right"
+  width="25%"
+/></a>
 
-It is designed for secure commercial storage, sales revenue, supply stock, and protected logistics between trusted Vendor blocks.
+Vendor Safe is a protected owner-matched container that plays a key role in the protected logistics system. It can be used to safely collect revenue and distribute goods. Of course, like any chest, Vendor Safe can also be used as general-purpose protected storage for personal items.
 
-## Purpose
+With an internal capacity comparable to a vanilla double chest, Vendor Safe still occupies only one block in the world.
 
-Vendor Safes are designed for:
+- **Name:** Vendor Safe
+- **Category:** Functional Blocks
+- **ID:** `domestia_vendor_choice:vendor_safe`
 
-- private storage;
-- protected sales revenue;
-- shop supply storage;
-- automated restock systems;
-- protected payment collection;
-- owner-aware logistics chains.
+<br clear="all" />
 
-A Vendor Safe is not a public container. It is a protected storage block that belongs to the player who placed it.
+## Contents
 
-## Crafting Recipe
+- [Crafting and Breaking](#crafting-and-breaking)
+- [Ownership and Privacy](#ownership-and-privacy)
+- [Interfaces](#interfaces)
+- [Functionality](#functionality)
+  - [Load](#load)
+  - [Unload](#unload)
+  - [Naming](#naming)
+- [Gallery](#gallery)
+- [Related Pages](#related-pages)
 
-    [I][I][I]
-    [I][L][I]
-    [I][I][I]
+<br clear="all" />
 
-Where:
+# Crafting and Breaking
 
-- `I` = Iron Ingot
-- `L` = Lever
+See the [[Recipes]] page in the wiki for the Vendor Safe crafting recipe.
 
-The Vendor Safe is crafted as an iron storage block with a mechanical locking handle. It is the basic protected storage component used by other Vendor blocks.
+When broken in-game, Vendor Safe follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Ownership and Access Rules]] page in the wiki.
 
-## Ownership
+<br clear="all" />
 
-A Vendor Safe remembers its owner when placed.
+# Ownership and Privacy
 
-In general:
+Vendor Safe follows all basic ownership rules for Domestia Vendor Choice objects.
 
-- the owner can open and manage the safe;
-- the owner can store and remove items;
-- other players cannot access the contents;
-- other players cannot break the safe;
-- administrators can remove another player’s safe for recovery or moderation, but do not receive its contents;
-- the owner can break their own safe and recover stored contents.
+For details, see the [[Ownership and Access Rules]] page in the wiki.
 
-## Storage
+<br clear="all" />
 
-A Vendor Safe works as a **54-slot storage container**.
+# Interfaces
 
-It uses a familiar vanilla-style storage interface, similar in scale to a double chest.
+Vendor Safe has one interface, matching the familiar chest-style interface used by other storage blocks in the game.
 
-Vendor Safes can store:
+- The interface can be accessed from any side of the block.
+- Unlike a vanilla chest, Vendor Safe does not need empty space above it to access its contents.
 
-- sales revenue;
-- restock items;
-- valuable materials;
-- shop supplies;
-- logistics buffer items.
+<p align="center">
+<a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_interface-001.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_interface-001.png?raw=true"
+  alt="Vendor Safe inventory interface"
+  width="33%" hspace="10"
+/></a><a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_interface-002.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_interface-002.png?raw=true"
+  alt="Vendor Safe inventory interface with stored items"
+  width="33%" hspace="10"
+/></a>
+</p>
 
-## Access Rules
+<br clear="all" />
 
-Only the owner can open a Vendor Safe.
+# Functionality
 
-Other players cannot view, insert, remove, or manage its contents.
+Like many other blocks in the game, Vendor Safe can interact with other blocks depending on their type and functionality.
 
-Administrators can remove the block when necessary, but this does not grant access to private stored items.
+<br clear="all" />
 
-## Protected Logistics
+## Load
 
-Vendor Safes can participate in owner-aware protected logistics.
+Vendor Safe can accept items transferred to it by other protected owner-matched blocks.
 
-They can interact with:
+- Loading is performed only from other blocks owned by the same player, such as Vendor Machine or Vendor Hopper.
+- Loading from vanilla hoppers and other blocks with similar functionality is not possible.
+- Loading from a Vendor Machine Vault can be performed directly, without an intermediate hopper. This works only when the Vendor Machine is placed above the Vendor Safe.
+- Loading through Vendor Hopper can be done from any side of the block except the bottom side.
+- Vendor Safe slots are filled by the same rules as any regular chest in the game.
+- Vendor Safe does not pull items by itself. It is a passive container.
 
-- Vendor Machines;
-- Vendor Hoppers;
-- other trusted Vendor infrastructure.
+For additional details, see the [[Protected Logistics Rules]] page in the wiki.
 
-Ownership must match for protected Vendor-to-Vendor interactions.
+<br clear="all" />
 
-This allows players to build automated commercial systems while keeping storage and revenue protected.
+## Unload
 
-For detailed logistics behavior, see:
+Vendor Safe can provide items to other protected owner-matched blocks.
 
-- [[Protected Logistics Rules]]
-- [[Vendor Machine]]
-- [[Vendor Hopper]]
+- Unloading can happen only into another owner-matched block, and only if that block can pull items from the Safe by itself.
+- Unloading into vanilla hoppers and other vanilla blocks of a similar type is not possible.
+- Unloading into Vendor Machine Stock can be performed directly, without an intermediate hopper. This works only when the Vendor Machine is placed below the Vendor Safe and has suitable slots available for intake.
+- Vendor Safe does not push items by itself. It is a passive container.
+- Vendor Safe can be unloaded only from the bottom side of its block.
 
-## Use With Vendor Machine
+For additional details, see the [[Protected Logistics Rules]] page in the wiki.
 
-Vendor Safes are commonly used together with Vendor Machines.
+<br clear="all" />
 
-A Vendor Safe can be used as:
+## Naming
 
-- a supply storage block for restocking products;
-- a protected payment collection block;
-- a buffer between commercial components.
+You can change the label on the front panel of the Vendor Safe using an anvil.
 
-Typical setups may place Vendor Safes near Vendor Machines to support automated restock and payment routing.
+<p align="center"><a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_naming-001.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_naming-001.png?raw=true"
+  alt="Vendor Safe renamed in an anvil"
+  width="33%" hspace="10"
+/></a><a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_naming-002.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_naming-002.png?raw=true"
+  alt="Vendor Safe custom label displayed on the block"
+  width="33%" hspace="10"
+/></a>
+</p>
 
-## Use With Vendor Hopper
+- You can set any name the game allows you to enter, including special characters supported by the game font.
+- You can set a name of any valid length, but when displayed on the front side of the block, it will be trimmed to 16 characters with an ellipsis at the end.
+- The owner name shown in the same place cannot be changed. It is assigned when the block is placed and binds the block to the player who placed it.
 
-Vendor Hoppers can move items between Vendor Safes and other trusted Vendor blocks when ownership matches.
+<br clear="all" />
 
-This allows more flexible shop layouts and private item movement while preserving access control.
+# Gallery
 
-Vendor Hoppers can also intentionally connect Vendor logistics to regular containers when the owner chooses to do so.
+<a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_gallery-001.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_gallery-001.png?raw=true"
+  alt="Vendor Safe protected storage example"
+  align="left"
+  width="50%"
+/></a>
+**...**
 
-## Vanilla Hopper Access
+...
+<br clear="all" />
 
-Vendor Safes are protected from ordinary vanilla hopper access.
 
-Vanilla hoppers cannot freely insert into or extract from a Vendor Safe.
 
-Protected automation should use owner-aware Vendor blocks instead.
+# Related Pages
 
-For more details, see:
-
-- [[Vanilla Hopper Compatibility]]
-- [[Protected Logistics Rules]]
-
-## Breaking Rules
-
-Vendor Safe breaking follows protected ownership rules.
-
-### Owner
-
-The owner can break their own Vendor Safe and recover its stored contents.
-
-### Other Players
-
-Other players cannot break another player’s Vendor Safe.
-
-### Administrators
-
-Administrators can remove another player’s Vendor Safe for recovery or moderation.
-
-When an administrator breaks a Vendor Safe, private contents are not dropped to the administrator.
-
-## Notes
-
-- Vendor Safe is intended for multiplayer survival environments.
-- It is useful both as private storage and as part of shop automation.
-- It is a required component for crafting Vendor Hopper.
-- It is also used in the Vendor Machine crafting recipe.
-- For automated trading systems, Vendor Safe is the main protected storage component.
-
-## Related Pages
-
-- [[Vendor Machine]]
-- [[Vendor Hopper]]
+- [[Recipes]]
 - [[Protected Logistics Rules]]
 - [[Ownership and Access Rules]]
-- [[Automatic Restock and Payment Collection]]
