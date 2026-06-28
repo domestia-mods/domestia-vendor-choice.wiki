@@ -59,7 +59,7 @@ Vendor Hopper has one interface, used to configure filtering and inspect the wor
 
 ## Template Slots
 
-Template slots define the filtering condition for each Buffer slot below them. This means that only the item assigned as the template can enter the corresponding buffer slot. If no template is assigned above a buffer slot, that buffer slot can accept any item.
+Template slots define the filtering condition for each Buffer slot below them. This means that only the item assigned as the template can enter the corresponding buffer slot. If no template is assigned above a buffer slot, that buffer slot can accept any item for regular protected logistics input.
 
 - Template slots are used only as sample slots for filtering. No item transfer happens through them.
 - Each Template slot stores only one item.
@@ -68,6 +68,8 @@ Template slots define the filtering condition for each Buffer slot below them. T
 ## Buffer Slots
 
 Buffer slots are used as the normal working slots of the Vendor Hopper. They transfer any item if no template is set for the buffer slot, or only one specific item if a template is set.
+
+Dropped items from the world and deposits from Vendor Receiver are stricter: they can enter Buffer only through explicitly matching Template slots.
 
 - Items enter the Buffer during transfers between blocks and through shift-click from the player's inventory.
 - Items can be taken from the Buffer manually through the interface, the same way as from a regular container.
@@ -87,7 +89,7 @@ Vendor Hopper filtering is based on a vertical Template-Buffer slot pair:
 - Template slot defines the rule
 - The corresponding Buffer slot accepts items according to that rule
 
-If a Template slot is empty, the corresponding Buffer slot works as unfiltered and can accept any suitable item. If a Template slot is filled, the corresponding Buffer slot accepts only items that match the Template by item type and components.
+If a Template slot is empty, the corresponding Buffer slot works as unfiltered and can accept any suitable item for regular protected logistics input. If a Template slot is filled, the corresponding Buffer slot accepts only items that match the Template by item type and components.
 
 Items in Template slots:
 
@@ -96,7 +98,9 @@ Items in Template slots:
 - are not unloaded as regular cargo;
 - do not replace items in the Buffer.
 
-When loading, Vendor Hopper first tries to place an item into Buffer slots with matching Template samples, and then into unfiltered Buffer slots with empty Templates.
+When loading through regular protected logistics, Vendor Hopper first tries to place an item into Buffer slots with matching Template samples, and then into unfiltered Buffer slots with empty Templates.
+
+Dropped items from the world and deposits from Vendor Receiver use explicit Template filtering only. Empty Template slots are ignored for these inputs.
 
 See filtering examples below.
 
@@ -109,11 +113,14 @@ Vendor Hopper can receive items into Buffer slots from compatible sources.
 Main input options:
 
 - from a container placed above it
-- from dropped items in the pickup area
+- from dropped items in the pickup area, only if they match an explicitly set Template
+- from a Vendor Receiver placed above it, only if the deposited item matches an explicitly set Template
 - from a vanilla hopper in the pickup area or other objects with similar behavior, including carts
 - from owner-matched Vendor blocks, if such transfer is allowed by their logic
 
 When working with protected Vendor blocks, the owner must match. Items are accepted only into Buffer slots and only if they pass the filtering rules.
+
+Dropped items and Vendor Receiver deposits are accepted only through filled Template slots. Empty Template slots do not work as unfiltered Buffer input for these cases.
 
 <br clear="all" />
 
