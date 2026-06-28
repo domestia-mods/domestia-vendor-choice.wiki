@@ -24,6 +24,7 @@
 
 - [[Recipes]]
 - [[Ownership and Access Rules]]
+- [[Breaking Rules]]
 - [[Protected Logistics Rules]]
 - [[Vanilla Hopper Compatibility]]
 - [[Version History and Migration Notes]]
