@@ -40,7 +40,7 @@ Vendor Receiver can deposit into regular containers and supported Domestia Vendo
 
 See the [[Recipes]] page in the wiki for the Vendor Receiver crafting recipe.
 
-When broken in-game, Vendor Receiver follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Ownership and Access Rules]] page in the wiki.
+When broken in-game, Vendor Receiver follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Breaking Rules]] page in the wiki.
 
 <br clear="all" />
 
