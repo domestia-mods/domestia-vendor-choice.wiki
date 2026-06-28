@@ -22,14 +22,43 @@ Required ingredients:
 <br clear="all">
 
 ## [[Vendor Safe]]
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_recipe.png"
+  alt="Vendor Machine block preview"
+  width="50%"
+/>
+
+-
 
 <br clear="all">
 
 ## [[Vendor Hopper]]
 
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_hopper_recipe.png"
+  alt="Vendor Machine block preview"
+  width="50%"
+/>
+
+<br clear="all">
+
+## [[Vendor Receiver]]
+
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_receiver_recipe.png"
+  alt="Vendor Machine block preview"
+  width="50%"
+/>
+
 <br clear="all">
 
 ## [[Vendor Note]]
+
+<img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_note_recipe.png"
+  alt="Vendor Machine block preview"
+  width="50%"
+/>
 
 <br clear="all">
 
