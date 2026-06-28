@@ -132,12 +132,32 @@ You can change the label on the front panel of the Vendor Safe using an anvil.
   align="left"
   width="50%"
 /></a>
-**...**
+**Small private shop**
 
-...
+One Vendor Safe collects profit from three Vendor Machines through a simple logistics system made of three Vendor Hoppers.
 <br clear="all" />
 
+<a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_gallery-003.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_gallery-003.png?raw=true"
+  alt="Vendor Safe protected storage example"
+  align="left"
+  width="50%"
+/></a>
+**Automatic restock**
 
+Three Vendor Safes act as item sources for direct restocking of Vendor Machines.
+<br clear="all" />
+
+<a href="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_gallery-002.png?raw=true"><img
+  src="https://github.com/domestia-mods/domestia-vendor-choice/blob/main/docs/assets/images/vendor_safe_gallery-002.png?raw=true"
+  alt="Vendor Safe protected storage example"
+  align="left"
+  width="50%"
+/></a>
+**Personal apartments**
+
+Vendor Safes are not connected to any trading system and work as regular chests that can be accessed only by their owner.
+<br clear="all" />
 
 # Related Pages
 
