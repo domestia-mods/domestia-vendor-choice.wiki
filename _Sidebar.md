@@ -9,6 +9,7 @@
 - [[Vendor Machine]]
 - [[Vendor Safe]]
 - [[Vendor Hopper]]
+- [[Vendor Receiver]]
 - [[Vendor Note]]
 - [[Vendor Holo Display]]
 
