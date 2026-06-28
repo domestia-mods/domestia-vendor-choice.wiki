@@ -42,7 +42,7 @@ Using the purchase interface on the front side of the block, a buyer can purchas
 
 See the [[Recipes]] page in the wiki for the Vendor Machine crafting recipe.
 
-When broken in-game, Vendor Machine follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Ownership and Access Rules]] page in the wiki.
+When broken in-game, Vendor Machine follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Breaking Rules]] page in the wiki.
 
 <br clear="all" />
 
