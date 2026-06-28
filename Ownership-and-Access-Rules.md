@@ -21,11 +21,15 @@ This page describes the shared ownership and access concept.
 
 A protected block receives an owner when it is placed.
 
-Ownership is stored as the placing player's Minecraft account UUID. This UUID is the real authority for access checks. The visible player name is stored only as display text and does not grant access by itself.
+Ownership is stored as the placing player's [Minecraft account UUID ↗](https://minecraft.wiki/w/UUID).
 
-Because ownership is based on UUID, changing a visible player name does not make another player the owner.
+<blockquote>
+A UUID (Universally Unique Identifier) is a permanent identifier assigned to each Minecraft account. Unlike usernames, which can change, UUIDs remain constant and are used by servers to identify players regardless of name changes.
+</blockquote>
 
-<blockquote>A UUID (Universally Unique Identifier) is a permanent identifier assigned to each Minecraft account. Unlike usernames, which can change, UUIDs remain constant and are used by servers to identify players regardless of name changes.</blockquote>
+- This UUID is the real authority for access checks.
+- The visible player name is stored only as display text and does not grant access by itself.
+- Because ownership is based on UUID, changing a visible player name does not make another player the owner.
 
 Interacting with a protected block does not transfer ownership. A player who uses a public action does not become the owner and does not receive owner permissions.
 
