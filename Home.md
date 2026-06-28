@@ -56,6 +56,7 @@ For protected automation, add **Vendor Safes** and **Vendor Hoppers**.
 - [[Vendor Machine]]
 - [[Vendor Safe]]
 - [[Vendor Hopper]]
+- [[Vendor Receiver]]
 - [[Vendor Note]]
 - [[Vendor Holo Display]]
 
