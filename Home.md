@@ -71,6 +71,7 @@ For protected automation, add **Vendor Safes** and **Vendor Hoppers**.
 
 - [[Recipes]]
 - [[Ownership and Access Rules]]
+- [[Breaking Rules]]
 - [[Protected Logistics Rules]]
 - [[Vanilla Hopper Compatibility]]
 - [[Version History and Migration Notes]]
