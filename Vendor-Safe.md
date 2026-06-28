@@ -35,7 +35,7 @@ With an internal capacity comparable to a vanilla double chest, Vendor Safe stil
 
 See the [[Recipes]] page in the wiki for the Vendor Safe crafting recipe.
 
-When broken in-game, Vendor Safe follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Ownership and Access Rules]] page in the wiki.
+When broken in-game, Vendor Safe follows the basic block-breaking rules of the Domestia Vendor Choice mod. For details, see the [[Breaking Rules]] page in the wiki.
 
 <br clear="all" />
 
